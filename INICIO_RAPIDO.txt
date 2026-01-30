@@ -1,0 +1,159 @@
+══════════════════════════════════════════════════════════════
+  🎵 VOCAL SEPARATOR AI - INÍCIO RÁPIDO
+══════════════════════════════════════════════════════════════
+
+📦 VOCÊ TEM O PROJETO COMPLETO! 
+
+AGORA SIGA ESTES PASSOS SIMPLES:
+
+══════════════════════════════════════════════════════════════
+⚡ OPÇÃO 1: GERAR APK AUTOMÁTICO (SEM INSTALAR NADA)
+══════════════════════════════════════════════════════════════
+
+1. Criar conta no GitHub (grátis):
+   https://github.com/join
+
+2. Criar novo repositório:
+   - Nome: vocal-separator-app
+   - Público
+
+3. Fazer upload deste projeto:
+   - Arrastar e soltar todos os arquivos
+   - Commit
+
+4. Aguardar 10 minutos
+
+5. Baixar APK em:
+   Actions → Build APK → Artifacts → app-release-apk
+
+══════════════════════════════════════════════════════════════
+⚙️ OPÇÃO 2: GERAR APK NO SEU COMPUTADOR
+══════════════════════════════════════════════════════════════
+
+🔧 INSTALAR FLUTTER:
+
+Windows:
+  https://flutter.dev/docs/get-started/install/windows
+
+Mac:
+  brew install flutter
+
+Linux:
+  sudo snap install flutter --classic
+
+Verificar:
+  flutter doctor
+
+🚀 GERAR APK:
+
+1. Abrir terminal nesta pasta
+
+2. Instalar dependências:
+   flutter pub get
+
+3. Gerar APK:
+   flutter build apk --release
+
+4. APK em:
+   build/app/outputs/flutter-apk/app-release.apk
+
+══════════════════════════════════════════════════════════════
+📱 INSTALAR NO CELULAR
+══════════════════════════════════════════════════════════════
+
+MÉTODO 1: USB
+  adb install app-release.apk
+
+MÉTODO 2: Copiar arquivo
+  1. Copiar APK para celular
+  2. Abrir arquivo
+  3. Permitir "Fontes desconhecidas"
+  4. Instalar
+
+══════════════════════════════════════════════════════════════
+⚠️ BACKEND OBRIGATÓRIO
+══════════════════════════════════════════════════════════════
+
+Para o app funcionar, você precisa rodar o backend Python.
+
+TESTE LOCAL:
+
+1. Instalar Python 3.8+:
+   https://www.python.org/downloads/
+
+2. Abrir terminal na pasta backend/
+
+3. Criar ambiente virtual:
+   python -m venv venv
+
+4. Ativar ambiente:
+   Windows: venv\Scripts\activate
+   Mac/Linux: source venv/bin/activate
+
+5. Instalar dependências:
+   pip install -r requirements_advanced.txt
+
+6. Rodar backend:
+   python app_advanced.py
+
+7. Backend rodando em:
+   http://localhost:5000
+
+8. Descobrir seu IP:
+   Windows: ipconfig
+   Mac/Linux: ifconfig
+   
+   Exemplo: 192.168.1.100
+
+9. Editar app:
+   lib/services/audio_service_advanced.dart
+   
+   Trocar:
+   static const String baseUrl = 'http://localhost:5000';
+   
+   Por:
+   static const String baseUrl = 'http://192.168.1.100:5000';
+
+10. Rebuildar APK
+
+PRODUÇÃO (NUVEM):
+
+Deploy gratuito:
+- Heroku: https://www.heroku.com/
+- Railway: https://railway.app/
+- Render: https://render.com/
+
+══════════════════════════════════════════════════════════════
+🎯 CHECKLIST
+══════════════════════════════════════════════════════════════
+
+PARA TESTAR:
+□ Flutter instalado
+□ flutter pub get
+□ Backend rodando (python app_advanced.py)
+□ flutter run
+
+PARA GERAR APK:
+□ flutter build apk --release
+□ APK em: build/app/outputs/flutter-apk/
+
+PARA USAR NO CELULAR:
+□ Backend configurado (local ou nuvem)
+□ URL do backend no audio_service_advanced.dart
+□ APK instalado
+□ Testar com áudio
+
+══════════════════════════════════════════════════════════════
+📚 DOCUMENTAÇÃO
+══════════════════════════════════════════════════════════════
+
+Leia para mais detalhes:
+- README.md
+- GUIA_COMPLETO_DOWNLOAD.txt
+- COMO_GERAR_APK_AUTOMATICO.md (será criado se usar GitHub)
+
+══════════════════════════════════════════════════════════════
+🎉 PRONTO!
+══════════════════════════════════════════════════════════════
+
+Escolha uma opção acima e comece! 🚀🎵

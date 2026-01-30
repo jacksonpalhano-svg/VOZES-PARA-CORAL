@@ -1,0 +1,13 @@
+flutter:
+  uses-material-design: true
+
+  # Para adicionar assets (ícones, imagens)
+  # assets:
+  #   - images/
+  #   - assets/
+
+  # Para adicionar fontes personalizadas
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf

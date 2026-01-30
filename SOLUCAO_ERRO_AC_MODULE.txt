@@ -1,0 +1,226 @@
+═══════════════════════════════════════════════════════════════
+  🆘 SOLUÇÃO DO ERRO: AC_MODULE
+═══════════════════════════════════════════════════════════════
+
+ERRO ENCONTRADO:
+@@[error] EXCEPTION: Input value is required. Input name: AC_MODULE
+
+CAUSA:
+O Appcircle detectou seu projeto como Android nativo (Java/Kotlin),
+mas na verdade é um projeto Flutter!
+
+═══════════════════════════════════════════════════════════════
+✅ SOLUÇÃO 1: RECRIAR BUILD PROFILE (MAIS FÁCIL)
+═══════════════════════════════════════════════════════════════
+
+1. No Appcircle, vá em "Build Profiles" (menu esquerdo)
+
+2. Encontre seu projeto "vocal-separator-app"
+
+3. Clique nos 3 pontinhos (⋮) ao lado do nome
+
+4. Selecione "Delete Build Profile"
+
+5. Confirme a exclusão
+
+6. Clique em "Add New" (botão laranja)
+
+7. Selecione "Connect a Repository"
+
+8. Escolha "GitHub"
+
+9. Selecione "vocal-separator-app" novamente
+
+10. IMPORTANTE: Quando aparecer "Select Platform", escolha:
+    ⭐ FLUTTER ⭐ (não Android!)
+
+11. Branch: main
+
+12. Clique em "Next"
+
+13. Em "Workflow Editor":
+    • Build Type: Release ✓
+    • Flutter Version: 3.13.0 (ou deixe automático)
+    • Target Platform: Android ✓
+
+14. Clique em "Save"
+
+15. Clique em "Start Build"
+
+16. ✅ Agora deve funcionar!
+
+═══════════════════════════════════════════════════════════════
+✅ SOLUÇÃO 2: EDITAR BUILD PROFILE EXISTENTE
+═══════════════════════════════════════════════════════════════
+
+1. No Appcircle, abra seu Build Profile
+
+2. Clique em "Settings" (⚙️ ícone de engrenagem no topo)
+
+3. Role até "Project Details"
+
+4. Procure "Project Type" ou "Platform"
+
+5. Mude de "Android" para "Flutter"
+
+6. Clique em "Save" (botão azul no final da página)
+
+7. Volte para o Build Profile
+
+8. Clique em "Workflows" (aba superior)
+
+9. Certifique-se que o workflow está assim:
+   • Flutter Install ✓
+   • Flutter Build ✓
+   • Export Build Artifacts ✓
+
+10. Se não estiver, clique em "Add Step"
+
+11. Procure "Flutter Build"
+
+12. Adicione antes de "Export Build Artifacts"
+
+13. Salve o workflow
+
+14. Volte e clique em "Start Build"
+
+15. ✅ Agora deve funcionar!
+
+═══════════════════════════════════════════════════════════════
+✅ SOLUÇÃO 3: USAR ARQUIVO DE CONFIGURAÇÃO (AVANÇADO)
+═══════════════════════════════════════════════════════════════
+
+Se as soluções acima não funcionarem, adicione um arquivo
+de configuração do Appcircle no repositório GitHub:
+
+1. No GitHub, abra seu repositório vocal-separator-app
+
+2. Clique em "Add file" → "Create new file"
+
+3. Nome do arquivo: appcircle.yaml
+
+4. Cole este conteúdo:
+
+---
+platform:
+  type: flutter
+  version: 3.13.0
+  
+target:
+  - android
+  
+build:
+  mode: release
+  split_per_abi: false
+  
+workflow:
+  - flutter_install
+  - flutter_pub_get
+  - flutter_build_apk
+  - export_artifacts
+
+5. Scroll até o final
+
+6. No campo "Commit new file", digite: "Adicionar config Appcircle"
+
+7. Clique em "Commit new file"
+
+8. Volte para o Appcircle
+
+9. Clique em "Start Build"
+
+10. ✅ Agora deve funcionar!
+
+═══════════════════════════════════════════════════════════════
+🎯 QUAL SOLUÇÃO USAR?
+═══════════════════════════════════════════════════════════════
+
+RECOMENDAÇÃO:
+⭐ SOLUÇÃO 1 (Recriar Build Profile) - MAIS FÁCIL E RÁPIDO
+
+MOTIVOS:
+✅ Limpa todas as configurações anteriores
+✅ Garante que será detectado como Flutter
+✅ Não precisa editar arquivos
+✅ Apenas 2 minutos
+
+═══════════════════════════════════════════════════════════════
+📋 CHECKLIST DA SOLUÇÃO 1
+═══════════════════════════════════════════════════════════════
+
+□ Deletei o Build Profile antigo
+□ Criei novo Build Profile
+□ Conectei repositório GitHub
+□ Selecionei "FLUTTER" como platform ⭐
+□ Configurei Release mode
+□ Salvei
+□ Iniciei novo build
+□ Build rodando sem erros
+
+═══════════════════════════════════════════════════════════════
+🔍 COMO VERIFICAR SE ESTÁ CORRETO
+═══════════════════════════════════════════════════════════════
+
+Quando o build iniciar, você deve ver nos logs:
+
+✅ "Flutter Install" (não "Android Build")
+✅ "flutter pub get"
+✅ "flutter build apk"
+
+SE APARECER:
+❌ "Android Build"
+❌ "AC_MODULE"
+
+Então ainda está configurado como Android nativo.
+Refaça a Solução 1.
+
+═══════════════════════════════════════════════════════════════
+⏱️ TEMPO ESTIMADO
+═══════════════════════════════════════════════════════════════
+
+Solução 1: 2-3 minutos (recriar profile)
+Solução 2: 5-7 minutos (editar settings)
+Solução 3: 5 minutos (adicionar arquivo config)
+
+═══════════════════════════════════════════════════════════════
+💡 DICA IMPORTANTE
+═══════════════════════════════════════════════════════════════
+
+Quando conectar o repositório no Appcircle, preste MUITA
+atenção na tela "Select Platform":
+
+Você verá opções como:
+• Android (Java/Kotlin)
+• iOS (Swift/Objective-C)
+• Flutter ⭐ ESCOLHA ESTA!
+• React Native
+• Ionic
+• Xamarin
+
+A escolha correta é FLUTTER!
+
+═══════════════════════════════════════════════════════════════
+🎉 APÓS CORRIGIR
+═══════════════════════════════════════════════════════════════
+
+O build deve rodar assim:
+
+01. Git Clone ✓
+02. Flutter Install ✓ (ESTE é o correto!)
+03. Flutter Pub Get ✓
+04. Flutter Build APK ✓ (não "Android Build"!)
+05. Export Artifacts ✓
+
+Tempo total: 15-20 minutos
+
+Resultado: app-release.apk (~20 MB)
+
+═══════════════════════════════════════════════════════════════
+🆘 SE AINDA DER ERRO
+═══════════════════════════════════════════════════════════════
+
+Me avise qual erro apareceu e vou te ajudar!
+
+Pode copiar e colar o novo log aqui.
+
+═══════════════════════════════════════════════════════════════
